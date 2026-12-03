@@ -1,4 +1,12 @@
+# fscontext 0.2.31 (devel)
+
+* Fixed a Windows path-length limitation in `scan_storage()` by
+  constructing relative filesystem locators without `fs::path_rel()`.
+  Added platform-independent regression tests.
+  
 # fscontext 0.2.3
+
+- Release on CRAN
 
 **Bug fixes**
 

@@ -144,7 +144,6 @@ test_that("snapshot_storage saves a valid scan object", {
 })
 
 
-
 test_that("snapshot_storage produces consistent structure", {
   tmp <- fs::dir_create(fs::file_temp())
   root <- make_minimal_fs()
@@ -171,7 +170,6 @@ test_that("snapshot_storage produces consistent structure", {
   expect_setequal(names(obj1), names(obj2))
   expect_equal(nrow(obj1), nrow(obj2))
 })
-
 
 
 test_that("snapshot_storage can disable signatures", {

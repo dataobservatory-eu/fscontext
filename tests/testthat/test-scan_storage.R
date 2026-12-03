@@ -537,3 +537,15 @@ test_that("scan_storage computes signatures only up to configured size", {
   expect_false(is.na(small$quick_sig))
   expect_true(is.na(large$quick_sig))
 })
+
+# Long filesystem paths ---------------------------------------------
+
+test_that("relative path construction has no 260-character limit", {
+  root <- "T:/testarchive"
+  relative <- paste(rep("recording_session", 20), collapse = "/")
+  relative <- paste0(relative, "/felvétel.wav")
+  absolute <- paste0(root, "/", relative)
+
+  expect_gt(nchar(absolute), 260L)
+  expect_identical(storage_relative_path(absolute, root), relative)
+})

@@ -390,7 +390,7 @@ scan_directory_storage <- function(
   if (length(files) > 0) {
     # If there are no files at the relative path, return and empty data.frame
 
-    rel_path <- fs::path_rel(files, start = root)
+    rel_path <- storage_relative_path(files, root)
     filename <- fs::path_file(files)
     ext <- fs::path_ext(files)
 
@@ -511,7 +511,7 @@ scan_directory_storage <- function(
         if (is.na(snapshot$repo_root[i])) {
           return(NA_character_)
         }
-        fs::path_rel(snapshot$full_path[i], start = snapshot$repo_root[i])
+        storage_relative_path(snapshot$full_path[i], snapshot$repo_root[i])
       },
       character(1)
     )
